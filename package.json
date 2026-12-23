@@ -1,0 +1,36 @@
+{
+  "name": "cineplus-booking",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CinePlus — Real-Time Movie Ticket Booking with ₹200/mo Prime Priority Subscription, 30-Min Cancellation Rules, Common 18% GST, Handling Fee Controls & Seat Availability Management",
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "dev:client": "vite",
+    "dev:server": "node server/server.js",
+    "build": "vite build",
+    "start": "node server/server.js",
+    "preview": "vite build && node server/server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "lucide-react": "^0.469.0",
+    "nodemailer": "^10.6.10",
+    "pdfkit": "^0.21.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.6",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.6",
+    "vite": "^6.0.11"
+  }
+}

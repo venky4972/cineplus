@@ -1,0 +1,787 @@
+{
+  "users": [
+    {
+      "id": "user_priya",
+      "name": "Priya Nair",
+      "email": "priya@cineplus.in",
+      "phone": "+91 98450 11223",
+      "passwordHash": "$2a$10$Ss2gfcd0xQdOPWIOYunzq.OA.zfg7CRpQ4YZknQPxix5dkXK0kG2u",
+      "role": "USER",
+      "subscription": {
+        "status": "ACTIVE",
+        "planName": "CinePlus Prime Pass",
+        "planPriceInr": 200,
+        "currentPeriodStart": "2026-12-19T13:48:08.338Z",
+        "currentPeriodEnd": "2027-01-18T13:48:08.338Z",
+        "razorpaySubId": "sub_prime_priya_001"
+      },
+      "createdAt": "2026-12-12T13:48:08.338Z"
+    },
+    {
+      "id": "user_aarav",
+      "name": "Aarav Sharma",
+      "email": "aarav@cineplus.in",
+      "phone": "+91 98111 44556",
+      "passwordHash": "$2a$10$Ss2gfcd0xQdOPWIOYunzq.OA.zfg7CRpQ4YZknQPxix5dkXK0kG2u",
+      "role": "USER",
+      "subscription": null,
+      "createdAt": "2026-12-14T13:48:08.338Z"
+    },
+    {
+      "id": "user_kabir",
+      "name": "Kabir Rao",
+      "email": "kabir@cineplus.in",
+      "phone": "+91 97001 77889",
+      "passwordHash": "$2a$10$Ss2gfcd0xQdOPWIOYunzq.OA.zfg7CRpQ4YZknQPxix5dkXK0kG2u",
+      "role": "USER",
+      "subscription": null,
+      "createdAt": "2026-12-16T13:48:08.338Z"
+    },
+    {
+      "id": "user_admin",
+      "name": "CinePlus Ops Admin",
+      "email": "admin@cineplus.in",
+      "phone": "+91 80000 00001",
+      "passwordHash": "$2a$10$bGorJbissrQoZa4nqhevye1GkD8kYdsRzAYiIgF9o111psOgF1C2.",
+      "role": "ADMIN",
+      "subscription": null,
+      "createdAt": "2026-11-22T13:48:08.338Z"
+    },
+    {
+      "id": "user_1797947329868_9b2g",
+      "name": "venkatesh",
+      "email": "venkateshboyina4972@gmail.com",
+      "phone": "85550903099",
+      "passwordHash": "$2a$10$pVUY87.QHnmSkaTK0gbHOukJSmlEopDQjctLOqYccJTt7Zi4utCwy",
+      "role": "USER",
+      "subscription": null,
+      "createdAt": "2026-12-22T13:48:50.026Z"
+    }
+  ],
+  "movies": [
+    {
+      "id": "mov_pushpa2",
+      "title": "Pushpa 2: The Rule",
+      "tagline": "Wildfire takes over the syndicate.",
+      "genre": "Action / Mass Drama",
+      "language": "Telugu",
+      "format": "IMAX 2D",
+      "durationMin": 179,
+      "rating": "UA 16+",
+      "imdb": 8.6,
+      "releaseDate": "2026-12-05",
+      "director": "Sukumar",
+      "cast": [
+        "Allu Arjun",
+        "Rashmika Mandanna",
+        "Fahadh Faasil"
+      ],
+      "synopsis": "Pushpa Raj expands his red sandalwood empire across borders while facing an all-out war with SP Bhanwar Singh Shekhawat.",
+      "posterPath": "/posters/pushpa-2.jpg",
+      "accentColor": "#f59e0b"
+    },
+    {
+      "id": "mov_kalki",
+      "title": "Kalki 2898 AD",
+      "tagline": "The future rises from ancient prophecy.",
+      "genre": "Sci-Fi / Mythology",
+      "language": "Telugu",
+      "format": "IMAX 3D",
+      "durationMin": 181,
+      "rating": "UA",
+      "imdb": 8.8,
+      "releaseDate": "2026-12-01",
+      "director": "Nag Ashwin",
+      "cast": [
+        "Prabhas",
+        "Amitabh Bachchan",
+        "Deepika Padukone",
+        "Kamal Haasan"
+      ],
+      "synopsis": "In the dystopian city of Kashi, a bounty hunter crosses paths with ancient immortals guarding humanity's last hope.",
+      "posterPath": "/posters/kalki-2898.jpg",
+      "accentColor": "#38bdf8"
+    },
+    {
+      "id": "mov_salaar",
+      "title": "Salaar: Part 1 – Ceasefire",
+      "tagline": "A vow forged in blood inside Khansaar.",
+      "genre": "Action / Crime Epic",
+      "language": "Telugu",
+      "format": "Dolby Atmos",
+      "durationMin": 175,
+      "rating": "A",
+      "imdb": 8.4,
+      "releaseDate": "2026-11-28",
+      "director": "Prashanth Neel",
+      "cast": [
+        "Prabhas",
+        "Prithviraj Sukumaran",
+        "Shruti Haasan"
+      ],
+      "synopsis": "When the brutal city-state of Khansaar descends into betrayal, Deva steps back into the shadows to honor a childhood promise.",
+      "posterPath": "/posters/salaar.jpg",
+      "accentColor": "#ef4444"
+    },
+    {
+      "id": "mov_spirit",
+      "title": "Spirit",
+      "tagline": "No rulebook can hold a fearless officer.",
+      "genre": "Action / Cop Thriller",
+      "language": "Telugu",
+      "format": "Dolby Atmos",
+      "durationMin": 162,
+      "rating": "A",
+      "imdb": 8.7,
+      "releaseDate": "2026-12-18",
+      "director": "Sandeep Reddy Vanga",
+      "cast": [
+        "Prabhas",
+        "Featured Ensemble"
+      ],
+      "synopsis": "An intense, uncompromising police officer takes on an international syndicate where justice demands crossing every line.",
+      "posterPath": "/posters/spirit.jpg",
+      "accentColor": "#fb7185"
+    },
+    {
+      "id": "mov_devara",
+      "title": "Devara: Part 1",
+      "tagline": "Fear rules the red sea.",
+      "genre": "Action / Coastal Drama",
+      "language": "Telugu",
+      "format": "IMAX 2D",
+      "durationMin": 172,
+      "rating": "UA",
+      "imdb": 8.1,
+      "releaseDate": "2026-11-25",
+      "director": "Koratala Siva",
+      "cast": [
+        "Jr NTR",
+        "Janhvi Kapoor",
+        "Saif Ali Khan"
+      ],
+      "synopsis": "Along forgotten coastal cliffs, a feared chieftain lays down a legacy of courage that his son must confront decades later.",
+      "posterPath": "/posters/devara.jpg",
+      "accentColor": "#2dd4bf"
+    },
+    {
+      "id": "mov_jawan",
+      "title": "Jawan",
+      "tagline": "When the nation calls, he answers.",
+      "genre": "Action / Thriller",
+      "language": "Hindi",
+      "format": "IMAX 2D",
+      "durationMin": 169,
+      "rating": "UA",
+      "imdb": 8.4,
+      "releaseDate": "2026-12-03",
+      "director": "Atlee",
+      "cast": [
+        "Shah Rukh Khan",
+        "Nayanthara",
+        "Vijay Sethupathi"
+      ],
+      "synopsis": "A prison warden leads a daring squad of women on high-stakes missions to expose corruption and avenge an injustice.",
+      "posterPath": "/posters/jawan.jpg",
+      "accentColor": "#fbbf24"
+    },
+    {
+      "id": "mov_stree2",
+      "title": "Stree 2",
+      "tagline": "O Stree, save Chanderi once more.",
+      "genre": "Horror / Comedy",
+      "language": "Hindi",
+      "format": "Standard 2D",
+      "durationMin": 147,
+      "rating": "UA",
+      "imdb": 8.3,
+      "releaseDate": "2026-12-10",
+      "director": "Amar Kaushik",
+      "cast": [
+        "Rajkummar Rao",
+        "Shraddha Kapoor",
+        "Pankaj Tripathi"
+      ],
+      "synopsis": "Chanderi faces a terrifying new headless legend, forcing Vicky and his friends to reunite for laughter and chaos.",
+      "posterPath": "/posters/stree-2.jpg",
+      "accentColor": "#f43f5e"
+    },
+    {
+      "id": "mov_animal",
+      "title": "Animal",
+      "tagline": "Obsession leaves no survivors.",
+      "genre": "Crime / Action Drama",
+      "language": "Hindi",
+      "format": "Dolby Atmos",
+      "durationMin": 201,
+      "rating": "A",
+      "imdb": 8,
+      "releaseDate": "2026-12-02",
+      "director": "Sandeep Reddy Vanga",
+      "cast": [
+        "Ranbir Kapoor",
+        "Rashmika Mandanna",
+        "Anil Kapoor",
+        "Bobby Deol"
+      ],
+      "synopsis": "Driven by fierce devotion to his father, a turbulent heir wages an escalating war against rival crime families.",
+      "posterPath": "/posters/animal.jpg",
+      "accentColor": "#e11d48"
+    },
+    {
+      "id": "mov_pathaan",
+      "title": "Pathaan",
+      "tagline": "Exiled spy. Final mission.",
+      "genre": "Spy / Action",
+      "language": "Hindi",
+      "format": "IMAX 2D",
+      "durationMin": 146,
+      "rating": "UA",
+      "imdb": 8.1,
+      "releaseDate": "2026-11-30",
+      "director": "Siddharth Anand",
+      "cast": [
+        "Shah Rukh Khan",
+        "Deepika Padukone",
+        "John Abraham"
+      ],
+      "synopsis": "An exiled agent races across continents to stop a rogue mercenary from unleashing a devastating bioweapon.",
+      "posterPath": "/posters/pathaan.jpg",
+      "accentColor": "#f59e0b"
+    },
+    {
+      "id": "mov_war2",
+      "title": "War 2",
+      "tagline": "Two titans. Zero mercy.",
+      "genre": "Action / Espionage",
+      "language": "Hindi",
+      "format": "4DX / IMAX",
+      "durationMin": 164,
+      "rating": "UA 16+",
+      "imdb": 8.5,
+      "releaseDate": "2026-12-19",
+      "director": "Ayan Mukerji",
+      "cast": [
+        "Hrithik Roshan",
+        "Jr NTR",
+        "Kiara Advani"
+      ],
+      "synopsis": "Kabir faces his deadliest counterpart yet in a globe-trotting espionage showdown where loyalty shatters.",
+      "posterPath": "/posters/war-2.jpg",
+      "accentColor": "#38bdf8"
+    },
+    {
+      "id": "mov_doomsday",
+      "title": "Avengers: Doomsday",
+      "tagline": "The multiverse meets its ultimate reckoning.",
+      "genre": "Marvel / Sci-Fi Action",
+      "language": "English",
+      "format": "IMAX 3D",
+      "durationMin": 168,
+      "rating": "UA",
+      "imdb": 9.2,
+      "releaseDate": "2026-12-18",
+      "director": "Anthony & Joe Russo",
+      "cast": [
+        "Robert Downey Jr.",
+        "Pedro Pascal",
+        "Anthony Mackie",
+        "Benedict Cumberbatch"
+      ],
+      "synopsis": "Earth's mightiest heroes and multiversal allies assemble as Doctor Doom sets a catastrophic incursion into motion.",
+      "posterPath": "/posters/doomsday.jpg",
+      "accentColor": "#4ade80"
+    },
+    {
+      "id": "mov_dpw",
+      "title": "Deadpool & Wolverine",
+      "tagline": "Come together.",
+      "genre": "Marvel / Action Comedy",
+      "language": "English",
+      "format": "IMAX 3D",
+      "durationMin": 128,
+      "rating": "A",
+      "imdb": 8.3,
+      "releaseDate": "2026-12-08",
+      "director": "Shawn Levy",
+      "cast": [
+        "Ryan Reynolds",
+        "Hugh Jackman",
+        "Emma Corrin"
+      ],
+      "synopsis": "A reluctant Wolverine teams up with the Merc with a Mouth to rescue a dying timeline across the Void.",
+      "posterPath": "/posters/deadpool-wolverine.jpg",
+      "accentColor": "#facc15"
+    },
+    {
+      "id": "mov_dune2",
+      "title": "Dune: Part Two",
+      "tagline": "Long live the fighters.",
+      "genre": "Sci-Fi / Epic",
+      "language": "English",
+      "format": "IMAX Laser",
+      "durationMin": 166,
+      "rating": "UA",
+      "imdb": 8.8,
+      "releaseDate": "2026-12-06",
+      "director": "Denis Villeneuve",
+      "cast": [
+        "Timothée Chalamet",
+        "Zendaya",
+        "Rebecca Ferguson"
+      ],
+      "synopsis": "Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family.",
+      "posterPath": "/posters/dune-2.jpg",
+      "accentColor": "#fbbf24"
+    },
+    {
+      "id": "mov_interstellar",
+      "title": "Interstellar (IMAX)",
+      "tagline": "Mankind was born on Earth. It was never meant to die here.",
+      "genre": "Sci-Fi / Adventure",
+      "language": "English",
+      "format": "IMAX 70mm",
+      "durationMin": 169,
+      "rating": "UA",
+      "imdb": 9,
+      "releaseDate": "2026-12-12",
+      "director": "Christopher Nolan",
+      "cast": [
+        "Matthew McConaughey",
+        "Anne Hathaway",
+        "Jessica Chastain"
+      ],
+      "synopsis": "A team of explorers journeys through a wormhole near Saturn in search of a new habitable home for humanity.",
+      "posterPath": "/posters/interstellar.jpg",
+      "accentColor": "#fb923c"
+    }
+  ],
+  "theaters": [
+    {
+      "id": "th_amb",
+      "name": "AMB Cinemas",
+      "area": "Gachibowli",
+      "city": "Hyderabad",
+      "address": "Sarath City Capital Mall",
+      "amenities": [
+        "Laser Barco",
+        "Dolby Atmos",
+        "Recliners"
+      ]
+    },
+    {
+      "id": "th_pvr",
+      "name": "CinePlus Grand IMAX",
+      "area": "Koramangala",
+      "city": "Bengaluru",
+      "address": "Forum Nexus Mall",
+      "amenities": [
+        "IMAX Laser",
+        "Recliners",
+        "Dolby Atmos"
+      ]
+    },
+    {
+      "id": "th_prasads",
+      "name": "Prasads Multiplex",
+      "area": "Necklace Road",
+      "city": "Hyderabad",
+      "address": "NTR Marg, Hussain Sagar",
+      "amenities": [
+        "PCX Screen",
+        "Dolby Atmos",
+        "Food Court"
+      ]
+    },
+    {
+      "id": "th_onyx",
+      "name": "PVR Orion Mall",
+      "area": "Rajajinagar",
+      "city": "Bengaluru",
+      "address": "Brigade Gateway",
+      "amenities": [
+        "4DX",
+        "Gold Class",
+        "Valet"
+      ]
+    }
+  ],
+  "shows": [
+    {
+      "id": "show_pushpa2_45m",
+      "movieId": "mov_pushpa2",
+      "theaterId": "th_amb",
+      "screenName": "Audi 1 — Barco Laser",
+      "startTime": "2026-12-23T17:03:31.226Z",
+      "basePrice": 280,
+      "availabilityCap": 54,
+      "blockedSeats": [
+        "A1",
+        "A10"
+      ],
+      "primePriorityPool": {
+        "D5": {
+          "cancelledByBookingId": "bk_seed_cancelled_1",
+          "cancelledAt": "2026-12-23T16:16:31.226Z",
+          "expiresAt": "2026-12-23T17:03:31.226Z",
+          "windowType": "PRIORITY_30_60",
+          "reason": "Cancelled 45m before showtime — Top Priority for Prime!"
+        },
+        "D6": {
+          "cancelledByBookingId": "bk_seed_cancelled_1",
+          "cancelledAt": "2026-12-23T16:16:31.226Z",
+          "expiresAt": "2026-12-23T17:03:31.226Z",
+          "windowType": "PRIORITY_30_60",
+          "reason": "Cancelled 45m before showtime — Top Priority for Prime!"
+        }
+      }
+    },
+    {
+      "id": "show_doomsday_22m",
+      "movieId": "mov_doomsday",
+      "theaterId": "th_pvr",
+      "screenName": "Audi 1 — IMAX 3D",
+      "startTime": "2026-12-23T16:40:31.226Z",
+      "basePrice": 340,
+      "availabilityCap": 50,
+      "blockedSeats": [
+        "F1",
+        "F10"
+      ],
+      "primePriorityPool": {
+        "E4": {
+          "cancelledByBookingId": "bk_seed_cancelled_2",
+          "cancelledAt": "2026-12-23T16:16:31.226Z",
+          "expiresAt": "2026-12-23T16:40:31.226Z",
+          "windowType": "LAST_30",
+          "reason": "15–30m urgent release — Prime 1st Priority until T-15m!"
+        }
+      }
+    },
+    {
+      "id": "show_kalki_52m",
+      "movieId": "mov_kalki",
+      "theaterId": "th_prasads",
+      "screenName": "PCX Giant Screen",
+      "startTime": "2026-12-23T17:10:31.226Z",
+      "basePrice": 300,
+      "availabilityCap": 56,
+      "blockedSeats": [
+        "A5",
+        "A6"
+      ],
+      "primePriorityPool": {}
+    },
+    {
+      "id": "show_salaar_140m",
+      "movieId": "mov_salaar",
+      "theaterId": "th_amb",
+      "screenName": "Audi 3 — Atmos",
+      "startTime": "2026-12-23T18:38:31.226Z",
+      "basePrice": 250,
+      "availabilityCap": 60,
+      "blockedSeats": [],
+      "primePriorityPool": {}
+    },
+    {
+      "id": "show_spirit_180m",
+      "movieId": "mov_spirit",
+      "theaterId": "th_prasads",
+      "screenName": "Audi 2 — Dolby",
+      "startTime": "2026-12-23T19:18:31.226Z",
+      "basePrice": 270,
+      "availabilityCap": 60,
+      "blockedSeats": [],
+      "primePriorityPool": {}
+    },
+    {
+      "id": "show_devara_210m",
+      "movieId": "mov_devara",
+      "theaterId": "th_amb",
+      "screenName": "Audi 4 — 2D",
+      "startTime": "2026-12-23T19:48:31.226Z",
+      "basePrice": 230,
+      "availabilityCap": 60,
+      "blockedSeats": [],
+      "primePriorityPool": {}
+    },
+    {
+      "id": "show_jawan_115m",
+      "movieId": "mov_jawan",
+      "theaterId": "th_pvr",
+      "screenName": "Audi 2 — Atmos",
+      "startTime": "2026-12-23T18:13:31.226Z",
+      "basePrice": 260,
+      "availabilityCap": 56,
+      "blockedSeats": [],
+      "primePriorityPool": {}
+    },
+    {
+      "id": "show_stree2_165m",
+      "movieId": "mov_stree2",
+      "theaterId": "th_onyx",
+      "screenName": "Screen 3 — Luxe",
+      "startTime": "2026-12-23T19:03:31.226Z",
+      "basePrice": 210,
+      "availabilityCap": 60,
+      "blockedSeats": [],
+      "primePriorityPool": {}
+    },
+    {
+      "id": "show_animal_240m",
+      "movieId": "mov_animal",
+      "theaterId": "th_amb",
+      "screenName": "Audi 5 — Dolby",
+      "startTime": "2026-12-23T20:18:31.226Z",
+      "basePrice": 240,
+      "availabilityCap": 60,
+      "blockedSeats": [],
+      "primePriorityPool": {}
+    },
+    {
+      "id": "show_pathaan_260m",
+      "movieId": "mov_pathaan",
+      "theaterId": "th_onyx",
+      "screenName": "Screen 1 — Gold",
+      "startTime": "2026-12-23T20:38:31.226Z",
+      "basePrice": 250,
+      "availabilityCap": 60,
+      "blockedSeats": [],
+      "primePriorityPool": {}
+    },
+    {
+      "id": "show_war2_195m",
+      "movieId": "mov_war2",
+      "theaterId": "th_pvr",
+      "screenName": "Audi 4 — 4DX",
+      "startTime": "2026-12-23T19:33:31.226Z",
+      "basePrice": 290,
+      "availabilityCap": 52,
+      "blockedSeats": [
+        "F1",
+        "F2"
+      ],
+      "primePriorityPool": {}
+    },
+    {
+      "id": "show_dpw_135m",
+      "movieId": "mov_dpw",
+      "theaterId": "th_onyx",
+      "screenName": "Screen 2 — 3D",
+      "startTime": "2026-12-23T18:33:31.226Z",
+      "basePrice": 280,
+      "availabilityCap": 60,
+      "blockedSeats": [],
+      "primePriorityPool": {}
+    },
+    {
+      "id": "show_dune2_220m",
+      "movieId": "mov_dune2",
+      "theaterId": "th_pvr",
+      "screenName": "Audi 1 — IMAX",
+      "startTime": "2026-12-23T19:58:31.226Z",
+      "basePrice": 320,
+      "availabilityCap": 60,
+      "blockedSeats": [],
+      "primePriorityPool": {}
+    },
+    {
+      "id": "show_interstellar_280m",
+      "movieId": "mov_interstellar",
+      "theaterId": "th_prasads",
+      "screenName": "PCX 70mm Screen",
+      "startTime": "2026-12-23T20:58:31.226Z",
+      "basePrice": 310,
+      "availabilityCap": 60,
+      "blockedSeats": [],
+      "primePriorityPool": {}
+    }
+  ],
+  "bookings": [
+    {
+      "id": "bk_kabir_priority",
+      "userId": "user_kabir",
+      "showId": "show_kalki_52m",
+      "seats": [
+        "C5",
+        "C6"
+      ],
+      "baseAmount": 700,
+      "handlingFeeBeforeDiscount": 70,
+      "handlingFee": 70,
+      "handlingFeeDiscount": 0,
+      "gstRatePercent": 18,
+      "gstAmount": 139,
+      "totalPaid": 909,
+      "isPrimeMember": false,
+      "isPrimePriorityDeal": false,
+      "promoCode": "",
+      "paymentMethod": "UPI (kabir@upi)",
+      "paymentRef": "pay_CPSEED101",
+      "status": "CONFIRMED",
+      "cancelledAt": null,
+      "createdAt": "2026-12-22T11:48:08.338Z"
+    },
+    {
+      "id": "bk_aarav_std",
+      "userId": "user_aarav",
+      "showId": "show_jawan_115m",
+      "seats": [
+        "D3",
+        "D4"
+      ],
+      "baseAmount": 620,
+      "handlingFeeBeforeDiscount": 70,
+      "handlingFee": 70,
+      "handlingFeeDiscount": 0,
+      "gstRatePercent": 18,
+      "gstAmount": 124,
+      "totalPaid": 814,
+      "isPrimeMember": false,
+      "isPrimePriorityDeal": false,
+      "promoCode": "",
+      "paymentMethod": "Card ending 4242",
+      "paymentRef": "pay_CPSEED102",
+      "status": "CONFIRMED",
+      "cancelledAt": null,
+      "createdAt": "2026-12-22T10:48:08.338Z"
+    },
+    {
+      "id": "bk_kabir_last30",
+      "userId": "user_kabir",
+      "showId": "show_doomsday_22m",
+      "seats": [
+        "D7",
+        "D8"
+      ],
+      "baseAmount": 780,
+      "handlingFeeBeforeDiscount": 70,
+      "handlingFee": 70,
+      "handlingFeeDiscount": 0,
+      "gstRatePercent": 18,
+      "gstAmount": 153,
+      "totalPaid": 1003,
+      "isPrimeMember": false,
+      "isPrimePriorityDeal": false,
+      "promoCode": "",
+      "paymentMethod": "UPI (kabir@upi)",
+      "paymentRef": "pay_CPSEED103",
+      "status": "CONFIRMED",
+      "cancelledAt": null,
+      "createdAt": "2026-12-22T09:48:08.338Z"
+    },
+    {
+      "id": "bk_occupied_1",
+      "userId": "user_kabir",
+      "showId": "show_pushpa2_45m",
+      "seats": [
+        "C4",
+        "C5",
+        "C6",
+        "E5",
+        "E6"
+      ],
+      "baseAmount": 1840,
+      "handlingFeeBeforeDiscount": 175,
+      "handlingFee": 175,
+      "handlingFeeDiscount": 0,
+      "gstRatePercent": 18,
+      "gstAmount": 363,
+      "totalPaid": 2378,
+      "isPrimeMember": false,
+      "isPrimePriorityDeal": false,
+      "promoCode": "",
+      "paymentMethod": "UPI",
+      "paymentRef": "pay_CPSEED104",
+      "status": "CONFIRMED",
+      "cancelledAt": null,
+      "createdAt": "2026-12-22T08:48:08.338Z"
+    },
+    {
+      "id": "bk_seed_cancelled_1",
+      "userId": "user_aarav",
+      "showId": "show_pushpa2_45m",
+      "seats": [
+        "D5",
+        "D6"
+      ],
+      "baseAmount": 660,
+      "handlingFeeBeforeDiscount": 70,
+      "handlingFee": 70,
+      "handlingFeeDiscount": 0,
+      "gstRatePercent": 18,
+      "gstAmount": 131,
+      "totalPaid": 861,
+      "isPrimeMember": false,
+      "isPrimePriorityDeal": false,
+      "promoCode": "",
+      "status": "CANCELLED",
+      "cancelledAt": "2026-12-22T13:46:08.338Z",
+      "routedToPrimePriority": true,
+      "cancellationWindow": "PRIORITY_30_60",
+      "createdAt": "2026-12-22T07:48:08.338Z"
+    },
+    {
+      "id": "bk_seed_cancelled_2",
+      "userId": "user_aarav",
+      "showId": "show_doomsday_22m",
+      "seats": [
+        "E4"
+      ],
+      "baseAmount": 450,
+      "handlingFeeBeforeDiscount": 35,
+      "handlingFee": 35,
+      "handlingFeeDiscount": 0,
+      "gstRatePercent": 18,
+      "gstAmount": 87,
+      "totalPaid": 572,
+      "isPrimeMember": false,
+      "isPrimePriorityDeal": false,
+      "promoCode": "",
+      "status": "CANCELLED",
+      "cancelledAt": "2026-12-22T13:47:08.338Z",
+      "routedToPrimePriority": true,
+      "cancellationWindow": "LAST_30",
+      "createdAt": "2026-12-22T07:48:08.338Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "ntf_seed_1",
+      "type": "PRIME_PRIORITY_RELEASE",
+      "showId": "show_pushpa2_45m",
+      "movieTitle": "Pushpa 2: The Rule",
+      "theaterName": "AMB Cinemas",
+      "seats": [
+        "D5",
+        "D6"
+      ],
+      "windowType": "PRIORITY_30_60",
+      "message": "PRIME 1ST PRIORITY: Seats D5, D6 for Pushpa 2: The Rule just freed (45m left)! ₹0 Handling Fee for Prime Members (opens to all at T-15m).",
+      "createdAt": "2026-12-22T13:46:08.338Z"
+    },
+    {
+      "id": "ntf_seed_2",
+      "type": "PRIME_PRIORITY_RELEASE",
+      "showId": "show_doomsday_22m",
+      "movieTitle": "Avengers: Doomsday",
+      "theaterName": "CinePlus Grand IMAX",
+      "seats": [
+        "E4"
+      ],
+      "windowType": "LAST_30",
+      "message": "15–30M PRIORITY: Seat E4 for Avengers: Doomsday just released! Prime Members get top priority with ₹0 Handling Fee until T-15m.",
+      "createdAt": "2026-12-22T13:47:08.338Z"
+    }
+  ],
+  "settings": {
+    "standardHandlingFeePerSeat": 35,
+    "commonUserFeeReductionPerSeat": 0,
+    "primeRegularHandlingFeePerSeat": 0,
+    "gstRatePercent": 18,
+    "primePlanPriceInr": 200,
+    "selfCancelCutoffMins": 30,
+    "primeToGeneralHandoffMins": 15,
+    "primePriorityWindowStartMins": 60
+  }
+}

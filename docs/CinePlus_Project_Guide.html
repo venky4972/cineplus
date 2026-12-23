@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CinePlus — Complete Project Guide, Code Flow &amp; Troubleshooting</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #e11d48;
+      --amber: #d97706;
+      --emerald: #059669;
+      --sky: #0284c7;
+      --code-bg: #0f172a;
+      --code-ink: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 32px 24px 80px; }
+    header.hero {
+      background: linear-gradient(135deg, #0b0f19 0%, #1e1b2e 65%, #3f1021 100%);
+      color: #f8fafc;
+      border-radius: 20px;
+      padding: 36px 32px;
+      margin-bottom: 24px;
+      position: relative;
+    }
+    header.hero h1 { margin: 8px 0 10px; font-size: 32px; line-height: 1.15; }
+    header.hero p { margin: 0; color: #cbd5e1; max-width: 720px; font-size: 15px; }
+    .badge {
+      display: inline-block;
+      background: rgba(225, 29, 72, 0.22);
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      color: #fecdd3;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .print-btn {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      background: #e11d48;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: #be123c; }
+    .toc {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 24px;
+    }
+    .toc h2 { margin: 0 0 8px; font-size: 15px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 24px; font-size: 14px; }
+    .toc a { color: #0f172a; text-decoration: none; font-weight: 500; }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 28px;
+      margin-bottom: 22px;
+      page-break-inside: avoid;
+    }
+    h2.sec-title {
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #f1f5f9;
+      font-size: 21px;
+      color: #0b0f19;
+    }
+    h3 { margin: 20px 0 8px; font-size: 16px; color: #1e293b; }
+    p, li { font-size: 14px; color: #334155; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+    th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; color: #0f172a; font-weight: 700; }
+    code {
+      background: #f1f5f9;
+      color: #be123c;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 12.5px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-ink);
+      padding: 14px 16px;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+      margin: 10px 0 14px;
+    }
+    pre code { background: transparent; color: inherit; padding: 0; }
+    .callout {
+      border-left: 4px solid var(--amber);
+      background: #fffbeb;
+      padding: 12px 14px;
+      border-radius: 0 10px 10px 0;
+      margin: 12px 0;
+      font-size: 13.5px;
+      color: #78350f;
+    }
+    .callout.blue { border-left-color: var(--sky); background: #f0f9ff; color: #0c4a6e; }
+    .callout.green { border-left-color: var(--emerald); background: #ecfdf5; color: #065f46; }
+    .callout.red { border-left-color: var(--accent); background: #fff1f2; color: #881337; }
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .flow-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #f8fafc;
+      text-align: center;
+    }
+    .flow-box .step { font-size: 11px; font-weight: 800; color: var(--accent); letter-spacing: 0.05em; }
+    .flow-box h4 { margin: 4px 0; font-size: 13.5px; color: #0f172a; }
+    .flow-box p { margin: 0; font-size: 12px; color: var(--muted); }
+    .qa { border-top: 1px dashed var(--border); padding-top: 12px; margin-top: 12px; }
+    .qa:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+    .qa strong.q { display: block; color: #0f172a; font-size: 14px; margin-bottom: 4px; }
+    @media print {
+      body { background: #fff; }
+      .print-btn { display: none; }
+      .wrap { padding: 0; max-width: 100%; }
+      section, header.hero, .toc { box-shadow: none; break-inside: avoid; }
+    }
+    @media (max-width: 720px) {
+      .toc ol { columns: 1; }
+      .flow-grid { grid-template-columns: 1fr 1fr; }
+      .print-btn { position: static; margin-top: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+      <span class="badge">Complete Project Study Guide</span>
+      <h1>CinePlus — Real-Time Movie Ticket Booking System</h1>
+      <p>
+        End-to-end architecture, exact code block breakdown, business rules, step-by-step installation,
+        running guide, error troubleshooting, and presentation/viva Q&amp;A.
+        Deployed folder: <strong>c:\Users\VENKY\Desktop\cine</strong>
+      </p>
+    </header>
+
+    <nav class="toc">
+      <h2>Table of Contents</h2>
+      <ol>
+        <li><a href="#pitch">1. Project Summary (How to Explain It)</a></li>
+        <li><a href="#rules">2. Core Business Rules &amp; Priority Timeline</a></li>
+        <li><a href="#stack">3. Tools &amp; Tech Stack Used</a></li>
+        <li><a href="#structure">4. Complete Folder Structure</a></li>
+        <li><a href="#flow">5. Step-by-Step Execution Flow</a></li>
+        <li><a href="#backend">6. Backend Code Breakdown (Block by Block)</a></li>
+        <li><a href="#frontend">7. Frontend Code Breakdown (Components)</a></li>
+        <li><a href="#install">8. Installation &amp; How to Run (Every Step)</a></li>
+        <li><a href="#errors">9. Common Errors &amp; Troubleshooting Fixes</a></li>
+        <li><a href="#demo">10. Demo Accounts &amp; Hidden Admin Console</a></li>
+        <li><a href="#viva">11. Viva / Interview Q&amp;A Cheat Sheet</a></li>
+      </ol>
+    </nav>
+
+    <!-- 1 -->
+    <section id="pitch">
+      <h2 class="sec-title">1. Project Summary (How to Explain It in 30 Seconds)</h2>
+      <p>
+        <strong>CinePlus</strong> is a full-stack real-time movie ticket booking web application inspired by BookMyShow.
+        Unlike standard booking apps that block last-hour cancellations and waste empty seats, CinePlus introduces a
+        <strong>₹200/month Prime Membership</strong> and a <strong>two-stage priority re-allocation system</strong>:
+      </p>
+      <ul>
+        <li>Users can cancel tickets up to <strong>30 minutes before showtime</strong>.</li>
+        <li>If cancelled in the <strong>30–60 minute window</strong> (or urgent release inside 30 mins), those seats go <strong>FIRST to ₹200/month Prime Subscribers</strong> with <strong>₹0 handling fee</strong> and instant real-time WebSocket alerts.</li>
+        <li>At <strong>15 minutes before showtime</strong>, any unclaimed cancelled seats automatically open to <strong>General Users (2nd Priority)</strong> so seats don't go empty.</li>
+        <li><strong>18% GST is strictly common</strong> for both General Users and Prime Members — only the <strong>handling fee</strong> is reduced or waived.</li>
+        <li>Admins have a <strong>hidden dual-authenticated operations console</strong> to add <strong>new venue places</strong>, schedule <strong>exact show timings</strong>, <strong>reduce seat booking availability</strong> (capacity cap + blocked seats), and adjust <strong>common-user handling fee discounts</strong> live.</li>
+      </ul>
+    </section>
+
+    <!-- 2 -->
+    <section id="rules">
+      <h2 class="sec-title">2. Core Business Rules &amp; 30m → 15m Priority Timeline</h2>
+      <div class="flow-grid">
+        <div class="flow-box">
+          <div class="step">WINDOW 1 · &gt; 60 MINS</div>
+          <h4>Standard Cancellation</h4>
+          <p>Anyone can cancel. Seats immediately return to general availability.</p>
+        </div>
+        <div class="flow-box" style="border-color:#f59e0b;background:#fffbeb;">
+          <div class="step" style="color:#b45309;">WINDOW 2 · 30–60 MINS</div>
+          <h4>Prime 1st Priority</h4>
+          <p>Cancel allowed! Seats route to ₹200/mo Prime Subscribers (₹0 handling fee).</p>
+        </div>
+        <div class="flow-box" style="border-color:#e11d48;background:#fff1f2;">
+          <div class="step">WINDOW 3 · 15–30 MINS</div>
+          <h4>Self-Cancel Locked</h4>
+          <p>Customer cancel closed at 30m. Active cancelled seats stay exclusive to Prime.</p>
+        </div>
+        <div class="flow-box" style="border-color:#10b981;background:#ecfdf5;">
+          <div class="step" style="color:#047857;">WINDOW 4 · LAST 15 MINS</div>
+          <h4>2nd Priority: Everyone</h4>
+          <p>Unclaimed priority seats open to General Users too (until show starts).</p>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Rule</th><th>General User</th><th>Prime Member (₹200/month)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Monthly Subscription</strong></td><td>₹0 / month</td><td><strong>₹200 / month</strong> (30-day cycle)</td></tr>
+          <tr><td><strong>Handling Fee</strong></td><td>₹35/seat standard (reducible by Admin or promo: <code>SAVEFEE</code>, <code>CINE20</code>, <code>HANDLEZERO</code>)</td><td><strong>₹0/seat</strong> on Prime Priority cancelled seats</td></tr>
+          <tr><td><strong>GST Rate</strong></td><td><strong>18% Common</strong></td><td><strong>18% Common</strong> (never waived)</td></tr>
+          <tr><td><strong>Cancelled Seats (until T-15m)</strong></td><td>Blocked (HTTP 403)</td><td><strong>Top Priority + Instant Alert</strong></td></tr>
+          <tr><td><strong>Cancelled Seats (Last 15m)</strong></td><td><strong>2nd Priority Open</strong></td><td>Allowed (still ₹0 handling fee)</td></tr>
+        </tbody>
+      </table>
+      <div class="callout blue">
+        <strong>Formula used everywhere (single source of truth in <code>server/pricing.js</code>):</strong><br/>
+        <code>taxableAmount = baseAmount + handlingFee</code><br/>
+        <code>gstAmount = Math.round(taxableAmount * 0.18)</code><br/>
+        <code>totalPayable = taxableAmount + gstAmount</code>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section id="stack">
+      <h2 class="sec-title">3. Tools &amp; Tech Stack Used (And Why)</h2>
+      <table>
+        <thead>
+          <tr><th>Layer</th><th>Tool / Package</th><th>Purpose in CinePlus</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Runtime</strong></td><td>Node.js (v26+)</td><td>Runs the Express backend server &amp; Vite build tooling.</td></tr>
+          <tr><td><strong>Backend API</strong></td><td>Express 4 + CORS</td><td>Handles REST endpoints (<code>/api/catalog</code>, <code>/api/bookings</code>, <code>/api/internal-gate/...</code>) and serves built frontend files from <code>dist/</code>.</td></tr>
+          <tr><td><strong>Real-Time Engine</strong></td><td>Socket.IO 4</td><td>Syncs live 5-minute seat holds, instant Prime Priority alert popups, availability cap updates, and pricing changes across all open browsers.</td></tr>
+          <tr><td><strong>Security / Auth</strong></td><td><code>bcryptjs</code> + <code>jsonwebtoken</code> (JWT)</td><td>Hashes user passwords and signs 7-day JWT tokens. Admin portal requires URL slug + <code>x-admin-master-key</code> + <code>ADMIN</code> JWT.</td></tr>
+          <tr><td><strong>Database / Storage</strong></td><td>Atomic JSON Store (<code>data/store.json</code>)</td><td>Zero external setup (no Docker/Postgres/Redis needed to run!). Writes via temp file + rename so data never corrupts.</td></tr>
+          <tr><td><strong>Frontend Framework</strong></td><td>React 18</td><td>Component-based SPA (Home, Prime Pass, Seat Map, My Tickets, Hidden Admin Console).</td></tr>
+          <tr><td><strong>Bundler</strong></td><td>Vite 6</td><td>Ultra-fast dev server &amp; production build into <code>dist/</code>.</td></tr>
+          <tr><td><strong>Styling &amp; Icons</strong></td><td>Tailwind CSS v4 + <code>lucide-react</code></td><td>Modern Dark Slate &amp; Crimson BookMyShow-inspired UI with clean vector icons.</td></tr>
+          <tr><td><strong>Posters</strong></td><td>Local assets (<code>public/posters/*.jpg</code>)</td><td>4 custom movie posters stored offline so no external image links break.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 4 -->
+    <section id="structure">
+      <h2 class="sec-title">4. Complete Project Folder Structure</h2>
+<pre><code>cine/
+├── server/
+│   ├── server.js               # Express REST API, Socket.IO server, seat locks, hidden admin gate
+│   ├── pricing.js              # Single source of truth: ₹200 Prime, 18% GST, 30m/15m rules
+│   └── store.js                # JSON file persistence, seed data, availability calculator
+├── src/
+│   ├── main.jsx                # React entry point
+│   ├── index.css               # Tailwind v4 theme + seat glow / screen-curve animations
+│   ├── App.jsx                 # Client router, Socket.IO connection, live alerts, global state
+│   ├── lib/
+│   │   └── api.js              # Fetch helper (adds Bearer JWT), INR &amp; date/time formatters
+│   └── components/
+│       ├── Navbar.jsx          # Header, live alert bell, quick demo switcher
+│       ├── HomePage.jsx        # Hero carousel, city/language/deal filters, movie detail modal
+│       ├── PriorityTimeline.jsx# Visual 4-step 30m → 15m handoff timeline widget
+│       ├── SeatSelectionPage.jsx # Live seat map, 5-min hold timer, promo &amp; GST breakdown
+│       ├── PrimeMembershipPage.jsx # ₹200/mo subscription page &amp; comparison table
+│       ├── MyBookingsPage.jsx  # Digital tickets &amp; 30m cancellation modal
+│       ├── HiddenAdminPage.jsx # Restricted ops console (Places, Timings, Cap, Fees, Urgent Release)
+│       ├── AuthModal.jsx       # Login / Register + quick demo accounts
+│       └── TicketModal.jsx     # Post-booking boarding pass confirmation popup
+├── public/posters/             # 4 local movie poster images
+├── dist/                       # Production-compiled frontend (created by `npm run build`)
+├── data/store.json             # Auto-generated persistent database file
+├── package.json                # Dependencies &amp; npm scripts
+├── vite.config.js              # Vite + Tailwind v4 configuration &amp; dev proxy
+├── start.bat                   # One-click Windows launcher
+└── .env.example                # Optional environment variables</code></pre>
+    </section>
+
+    <!-- 5 -->
+    <section id="flow">
+      <h2 class="sec-title">5. Step-by-Step Execution Flow (What Happens When a User Clicks)</h2>
+      <ol>
+        <li><strong>Server Startup (<code>node server/server.js</code>):</strong> Loads <code>data/store.json</code> (or generates fresh demo seed data if missing), mounts Express APIs, attaches Socket.IO to the same HTTP server, starts a 2-second interval to clear expired 5-minute seat locks, serves static files from <code>dist/</code>, and listens on port <code>4000</code>.</li>
+        <li><strong>Browser Opens <code>http://localhost:4000</code>:</strong> Express serves <code>dist/index.html</code> → React mounts <code>App.jsx</code> → calls <code>GET /api/catalog</code> and <code>GET /api/demo-accounts</code> → opens a live Socket.IO connection.</li>
+        <li><strong>User Signs In:</strong> Submits email/password (or clicks a quick demo account) → server returns a signed JWT → frontend saves it in <code>localStorage</code> and joins Socket room <code>user:&lt;userId&gt;</code>.</li>
+        <li><strong>User Opens a Show (<code>/shows/:showId</code>):</strong> Fetches <code>GET /api/shows/:showId</code> and joins Socket room <code>show:&lt;showId&gt;</code>. Receives all currently locked seats via <code>seats:sync</code>.</li>
+        <li><strong>User Clicks a Seat:</strong>
+          <ul>
+            <li>Calls <code>POST /api/shows/:showId/lock</code> (atomic check!).</li>
+            <li>Server checks: Is seat valid? Already booked? Blocked by Admin? Reserved for Prime (and <code>minsLeft &gt; 15</code>)? Locked by someone else? Over the Admin Availability Cap?</li>
+            <li>If valid → locks seat for <strong>5 minutes</strong> (<code>300s</code>), emits <code>seats:locked</code> to everyone in that show room, and starts the live <code>Hold 04:59</code> countdown!</li>
+          </ul>
+        </li>
+        <li><strong>Price Quote Updates:</strong> Frontend sends selected seats (+ optional promo code) to <code>POST /api/bookings/quote</code>. Backend computes Base + Handling Fee (discounted for common users or ₹0 for Prime Priority) + <strong>Common 18% GST</strong>.</li>
+        <li><strong>Booking Confirmation:</strong> Clicking <em>Confirm &amp; Pay</em> calls <code>POST /api/bookings/confirm</code> → double-checks locks &amp; booked seats → saves booking to <code>data/store.json</code> → clears priority pool flag → emits <code>seats:booked</code> &amp; <code>show:availability_updated</code> → displays boarding-pass <code>TicketModal</code>.</li>
+        <li><strong>Ticket Cancellation:</strong> Clicking <em>Cancel Ticket</em> calls <code>POST /api/bookings/:id/cancel</code>:
+          <ul>
+            <li><code>&gt; 60m</code> → returns seat straight to general pool.</li>
+            <li><code>30–60m</code> → moves seat into <code>show.primePriorityPool</code> and pushes <code>alert:prime_priority_seats</code> to every active ₹200/mo Prime Subscriber's live socket!</li>
+            <li><code>&lt; 30m</code> → customer self-service returns HTTP 400 (locked). Admin emergency release routes to Prime until T-15m, then opens to General Users!</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 6 -->
+    <section id="backend">
+      <h2 class="sec-title">6. Backend Code Breakdown (Block by Block)</h2>
+
+      <h3>6.1 <code>server/store.js</code> — Persistence &amp; Availability Cap</h3>
+      <ul>
+        <li><code>buildInitialData()</code> — Creates 4 demo accounts (<code>priya@cineplus.in</code> Prime, <code>aarav@cineplus.in</code>, <code>kabir@cineplus.in</code>, <code>admin@cineplus.in</code>), 4 movies, 3 theaters, 8 shows across different time windows (<code>22m</code>, <code>45m</code>, <code>52m</code>, <code>150m+</code>), and pre-seeded bookings/alerts.</li>
+        <li><code>save()</code> — Writes JSON to <code>store.json.tmp</code> then calls <code>fs.renameSync()</code> so a crash mid-write cannot corrupt data.</li>
+        <li><code>computeShowAvailability(show, lockedSeatsMap)</code> — Combines <code>bookedSeats</code>, Admin <code>blockedSeats</code>, and <code>availabilityCap</code> to compute the exact live open seat count:
+<pre><code>const maxBookableByCap = Math.max(0, cap - bookedSeats.length);
+const availableCount = Math.max(0, Math.min(rawOpenSeats, maxBookableByCap));</code></pre>
+        </li>
+      </ul>
+
+      <h3>6.2 <code>server/pricing.js</code> — Single Source of Truth</h3>
+      <ul>
+        <li><code>getPriorityStage(startTimeIso)</code> — Returns <code>"PRIME_TOP_PRIORITY"</code> when <code>&gt; 15 mins</code> remain, and <code>"GENERAL_SECOND_PRIORITY"</code> in the final 15 minutes.</li>
+        <li><code>getCancellationPolicy(startTimeIso)</code> — Classifies show into <code>STANDARD</code> (&gt;60m), <code>PRIORITY_30_60</code> (30–60m), <code>LAST_30</code> (15–30m), <code>LAST_15</code> (1–15m), or <code>STARTED</code>.</li>
+        <li><code>calculateBookingQuote(...)</code> — Applies Silver/Gold/Platinum row tiers (+₹0/+₹50/+₹110), computes handling fee reduction (common user Admin discount + promo codes <code>SAVEFEE</code>/<code>CINE20</code>/<code>HANDLEZERO</code>) or ₹0 for Prime priority seats, then applies <strong>18% GST identically to everyone</strong>.</li>
+      </ul>
+
+      <h3>6.3 <code>server/server.js</code> — APIs, Locks, Hidden Admin &amp; Socket.IO</h3>
+      <ul>
+        <li><code>acquireLocksAtomic(showId, seatIds, user)</code> — Prevents double-booking race conditions by holding seats in memory with <code>expiresAt = now + 5*60*1000</code> and enforcing the <strong>T-15m Prime-to-General handoff</strong>.</li>
+        <li><code>verifyHiddenAdmin(req, res, next)</code> — Checks <strong>3 secrets</strong>: URL slug (<code>ops-vault-9f3a7c21</code>), header <code>x-admin-master-key</code>, and JWT with <code>role === "ADMIN"</code>. Returns <strong>404 Not Found</strong> (never 403) if anything fails so attackers can't even tell the admin route exists!</li>
+        <li><code>POST /api/internal-gate/:adminSlug/theaters</code> — Adds a new Place / Venue Location (<code>name</code>, <code>area</code>, <code>city</code>, <code>address</code>).</li>
+        <li><code>POST /api/internal-gate/:adminSlug/shows</code> — Schedules a new Show Timing with exact ISO <code>startTime</code>, venue, screen, base price, and seat availability cap.</li>
+        <li><code>PUT /api/internal-gate/:adminSlug/shows/:id/availability</code> — Updates Admin <code>availabilityCap</code> slider and <code>blockedSeats</code> list live.</li>
+        <li><code>PUT /api/internal-gate/:adminSlug/shows/:id/time</code> — Shifts showtime (e.g. 12m, 22m, 45m, 150m) for live window testing and extends active priority seat expiry timestamps.</li>
+        <li><code>PUT /api/internal-gate/:adminSlug/settings</code> — Adjusts handling fee rules while keeping <code>gstRatePercent: 18</code> permanently locked.</li>
+        <li><code>POST /api/internal-gate/:adminSlug/bookings/:id/emergency-cancel</code> — Admin urgent release (even inside last 30 mins).</li>
+      </ul>
+    </section>
+
+    <!-- 7 -->
+    <section id="frontend">
+      <h2 class="sec-title">7. Frontend Code Breakdown (Components)</h2>
+      <table>
+        <thead>
+          <tr><th>Component</th><th>What It Renders &amp; Executes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>App.jsx</code></td><td>Handles URL routing (<code>/</code>, <code>/shows/:id</code>, <code>/prime</code>, <code>/bookings</code>, <code>/_ops/:slug</code>), keeps a 1-second live clock for countdowns, manages Socket.IO alerts, and renders toast notifications.</td></tr>
+          <tr><td><code>Navbar.jsx</code></td><td>Sticky glassmorphic top bar with live unread alert bell dropdown, ₹200/mo Prime badge, and quick Demo Account switcher (intentionally NO public link to Admin!).</td></tr>
+          <tr><td><code>HomePage.jsx</code></td><td>Editorial movie spotlight carousel, City/Place filter pills, Language pills, <em>Cancelled Deals</em> toggle, live show cards with venue/area/date/time, and clickable movie detail modal.</td></tr>
+          <tr><td><code>PriorityTimeline.jsx</code></td><td>Visual 4-step interactive timeline showing <code>Cancel (30m)</code> → <code>1st Priority: Prime (60–15m)</code> → <code>2nd Priority: Everyone (Last 15m)</code> → <code>Showtime</code>.</td></tr>
+          <tr><td><code>SeatSelectionPage.jsx</code></td><td>Curved crimson screen, interactive A1–F10 tier grid, pulsing gold Prime Priority seats, amber live holds by others, grey striped Admin holds, 5-min hold timer, handling-fee promo box, and transparent 18% GST checkout summary.</td></tr>
+          <tr><td><code>PrimeMembershipPage.jsx</code></td><td>₹200/month Prime subscription activation/cancel, General vs Prime price breakdown example, and live feed of claimable cancelled seats.</td></tr>
+          <tr><td><code>MyBookingsPage.jsx</code></td><td>Digital movie tickets showing exact paid fare, live cancellation window label, and confirmation modal telling users whether cancelling routes seats to General or Prime pool.</td></tr>
+          <tr><td><code>HiddenAdminPage.jsx</code></td><td>Dual-auth console with KPI cards, Seat Availability Cap slider, clickable block/unblock seat map, Handling Fee Controls (GST locked at 18%), Add Place form, Add Show Timing form, Showtime Shift simulator, Urgent Release table, and Reset Demo Data button.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 8 -->
+    <section id="install">
+      <h2 class="sec-title">8. Installation &amp; How to Run (Step by Step)</h2>
+      <div class="callout green">
+        <strong>Easiest way on Windows:</strong> Open <code>c:\Users\VENKY\Desktop\cine</code> and simply double-click <strong><code>start.bat</code></strong>, then open <strong><code>http://localhost:4000</code></strong> in your browser!
+      </div>
+
+      <h3>Manual Terminal Steps (from scratch on any PC)</h3>
+      <ol>
+        <li><strong>Install Node.js (v18 or higher):</strong> Check version in PowerShell/Terminal:
+<pre><code>node -v
+npm -v</code></pre>
+        </li>
+        <li><strong>Navigate into the project folder:</strong>
+<pre><code>cd c:\Users\VENKY\Desktop\cine</code></pre>
+        </li>
+        <li><strong>Install dependencies (only needed once):</strong>
+<pre><code>npm install</code></pre>
+        </li>
+        <li><strong>Build the production frontend into <code>dist/</code>:</strong>
+<pre><code>npm run build</code></pre>
+        </li>
+        <li><strong>Start the full-stack server (API + Socket.IO + Website):</strong>
+<pre><code>npm start</code></pre>
+        </li>
+        <li><strong>Open in browser:</strong>
+          <ul>
+            <li>Customer App: <code>http://localhost:4000</code></li>
+            <li>Hidden Admin Console: <code>http://localhost:4000/_ops/ops-vault-9f3a7c21</code></li>
+          </ul>
+        </li>
+      </ol>
+
+      <h3>Development Mode (if editing UI code live)</h3>
+      <p>Run backend in terminal 1 (<code>npm run dev:server</code>) and Vite hot-reload dev server in terminal 2 (<code>npm run dev:client</code>, opens on port <code>5173</code> and proxies <code>/api</code> &amp; <code>/socket.io</code> to port <code>4000</code>).</p>
+    </section>
+
+    <!-- 9 -->
+    <section id="errors">
+      <h2 class="sec-title">9. Common Errors &amp; Troubleshooting Fixes</h2>
+      <table>
+        <thead>
+          <tr><th>Error / Symptom</th><th>Why It Happens</th><th>Exact Fix</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>Error: listen EADDRINUSE :::4000</code></td>
+            <td>Another server process is already using port <code>4000</code>.</td>
+            <td>Close the old terminal/window running Node, or run:<br/><code>Get-NetTCPConnection -LocalPort 4000 | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }</code><br/>Or start on another port: <code>$env:PORT=4001; npm start</code></td>
+          </tr>
+          <tr>
+            <td><code>Access denied (404 Not Found)</code> on Admin Console</td>
+            <td>Wrong URL slug, wrong <code>x-admin-master-key</code>, or logging in with a non-admin email.</td>
+            <td>Use exact URL <code>/_ops/ops-vault-9f3a7c21</code>, Master Key <code>cineplus-admin-2026</code>, and login <code>admin@cineplus.in</code> / <code>admin123</code>.</td>
+          </tr>
+          <tr>
+            <td><code>403</code> when clicking a gold seat</td>
+            <td>You are signed in as a <strong>General User</strong> while more than 15 mins remain before showtime.</td>
+            <td>Expected rule! Switch to <strong>Priya Nair (Prime)</strong> or wait/shift the show to <code>12m</code> in Admin Console to test 2nd Priority open access.</td>
+          </tr>
+          <tr>
+            <td><code>Self-service cancellation closes 30 mins before showtime</code></td>
+            <td>Show starts in less than 30 minutes (e.g. Kabir's Crimson Velocity ticket).</td>
+            <td>Expected rule! Use the Admin Console's <strong>Release → Prime</strong> button for urgent last-30m releases.</td>
+          </tr>
+          <tr>
+            <td>Demo shows say <code>Started</code> / no gold seats left</td>
+            <td>Demo seed timestamps in <code>data/store.json</code> aged past their showtime.</td>
+            <td>Click <strong>Reset Demo Data</strong> inside the Admin Console (or delete <code>data\store.json</code> and restart the server).</td>
+          </tr>
+          <tr>
+            <td><code>npm install</code> warning about <code>esbuild</code> install script</td>
+            <td>Harmless npm security notice when binaries are pre-downloaded.</td>
+            <td>If <code>npm run build</code> succeeds, ignore it. If Vite fails, run <code>npm install --ignore-scripts=false</code>.</td>
+          </tr>
+          <tr>
+            <td>Blank page at <code>localhost:4000</code></td>
+            <td><code>dist/</code> folder hasn't been built yet after editing code.</td>
+            <td>Run <code>npm run build</code> and then refresh the browser.</td>
+          </tr>
+          <tr>
+            <td><code>node is not recognized</code></td>
+            <td>Node.js isn't installed or not in Windows PATH.</td>
+            <td>Install Node.js LTS from <code>https://nodejs.org</code> and reopen PowerShell.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 10 -->
+    <section id="demo">
+      <h2 class="sec-title">10. Demo Accounts &amp; Hidden Admin Credentials</h2>
+      <table>
+        <thead>
+          <tr><th>Name / Role</th><th>Email</th><th>Password</th><th>Best Thing to Demo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Priya Nair</strong> (Prime ₹200/mo)</td><td><code>priya@cineplus.in</code></td><td><code>demo123</code></td><td>Claim gold seats <code>D5</code>/<code>D6</code> on <em>Solaris Horizon</em> with <strong>₹0 handling fee</strong> + <strong>18% GST</strong>.</td></tr>
+          <tr><td><strong>Kabir Rao</strong> (General)</td><td><code>kabir@cineplus.in</code></td><td><code>demo123</code></td><td>Open <strong>My Tickets</strong>: cancel <em>Kingdom of Ash</em> (30–60m → sends live alert to Priya!) &amp; check locked <em>Crimson Velocity</em> (&lt;30m).</td></tr>
+          <tr><td><strong>Aarav Sharma</strong> (General)</td><td><code>aarav@cineplus.in</code></td><td><code>demo123</code></td><td>Test 403 block on Prime seats before T-15m, promo code <code>SAVEFEE</code>, and 2nd priority claim after shifting show to <code>12m</code>.</td></tr>
+          <tr><td><strong>Ops Admin</strong> (Hidden Console)</td><td><code>admin@cineplus.in</code></td><td><code>admin123</code></td><td>URL: <code>/_ops/ops-vault-9f3a7c21</code> · Master Key: <code>cineplus-admin-2026</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 11 -->
+    <section id="viva">
+      <h2 class="sec-title">11. Viva / Interview Quick Q&amp;A Cheat Sheet</h2>
+      <div class="qa">
+        <strong class="q">Q1: How do you prevent two users from booking the exact same seat at the same second?</strong>
+        <p>Using <code>acquireLocksAtomic()</code> in <code>server/server.js</code>. Since Node.js runs JavaScript on a single event loop thread, checking and setting the seat lock in memory happens atomically with a 5-minute TTL. The losing user immediately receives HTTP 409 / <code>seats:lock_failed</code>, and Socket.IO broadcasts the winner's hold to every open tab in real time.</p>
+      </div>
+      <div class="qa">
+        <strong class="q">Q2: Why did you keep GST at 18% even for Prime Members?</strong>
+        <p>Because GST is a statutory tax that applies uniformly to both General Users and Prime Subscribers. Prime Membership (₹200/month) reduces/waives only the platform's <strong>handling fee</strong> (₹35/seat → ₹0/seat on priority cancelled seats), and <code>gstRatePercent: 18</code> is locked in <code>server/pricing.js</code> and the Admin settings API.</p>
+      </div>
+      <div class="qa">
+        <strong class="q">Q3: What happens if a cancelled priority seat is never booked by a Prime Member?</strong>
+        <p>At <strong>15 minutes before showtime</strong>, <code>getPriorityStage()</code> automatically switches from <code>PRIME_TOP_PRIORITY</code> to <code>GENERAL_SECOND_PRIORITY</code>. Unclaimed seats immediately open to General Users (2nd Priority) so theaters maximize occupancy before the movie starts.</p>
+      </div>
+      <div class="qa">
+        <strong class="q">Q4: How is the Admin Portal hidden and secured?</strong>
+        <p>No link to the Admin Console exists in the public navbar or footer. Every admin API route requires three checks in <code>verifyHiddenAdmin</code>: a non-guessable URL slug, the <code>x-admin-master-key</code> header, and a signed JWT with <code>role: "ADMIN"</code>. If any check fails, it returns <strong>404 Not Found</strong> instead of 403 so probes cannot detect the route.</p>
+      </div>
+      <div class="qa">
+        <strong class="q">Q5: Why use a JSON file store instead of PostgreSQL/Redis?</strong>
+        <p>For zero-configuration portability — anyone can double-click <code>start.bat</code> on Windows without installing Docker, Postgres, or Redis. We still follow production patterns: atomic temp-file-and-rename persistence and clean separation of <code>store.js</code> so swapping in Prisma/PostgreSQL + Redis later requires changing only the storage layer.</p>
+      </div>
+      <div class="qa">
+        <strong class="q">Q6: How does the Admin reduce seat availability to customers?</strong>
+        <p>In two ways via <code>PUT /api/internal-gate/:slug/shows/:id/availability</code>: (1) a <strong>Capacity Cap Slider</strong> (e.g., capping a 60-seat auditorium to 42 customer-bookable seats) and (2) an interactive seat grid to individually block/unblock seats. Both broadcast instantly over Socket.IO to every customer viewing that show.</p>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

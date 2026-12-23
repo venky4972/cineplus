@@ -1,0 +1,7 @@
+node_modules/
+.env
+data/emails/
+*.log
+*.pdf
+.DS_Store
+Thumbs.db
